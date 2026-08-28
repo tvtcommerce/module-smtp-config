@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!--
+        Overrides Magento's own core interface binding. Verified against real Magento 2.4.x core
+        source: Magento\Framework\Mail\Template\TransportBuilder::getTransport() resolves
+        TransportInterface through this exact preference point (via
+        Magento\Framework\Mail\TransportInterfaceFactory, whose default $instanceName is
+        TransportInterface::class), and nothing else in Magento core needs a different concrete
+        class here — this is the same override point every real "SMTP for Magento 2" extension
+        uses. See Model/Mail/Transport.php for the implementation.
+    -->
+    <preference for="Magento\Framework\Mail\TransportInterface" type="TVTCommerce\SmtpConfig\Model\Mail\Transport"/>
+
+</config>

@@ -1,0 +1,16 @@
+<?php
+/** @var \TVTCommerce\SmtpConfig\Block\Adminhtml\System\Config\SendTestButton $block */
+?>
+<div id="tvt-smtp-send-test"
+     data-mage-init='{"TVTCommerce_SmtpConfig/js/send-test": {"url": "<?= $block->escapeUrl($block->getSendTestUrl()) ?>"}}'
+     style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;">
+    <input type="hidden" data-role="form-key" value="<?= $block->escapeHtmlAttr($block->getFormKey()) ?>"/>
+    <input type="email" data-role="to"
+           value="<?= $block->escapeHtmlAttr($block->getDefaultRecipientEmail()) ?>"
+           placeholder="<?= $block->escapeHtmlAttr(__('recipient@example.com')) ?>"
+           class="input-text admin__control-text" style="width:260px;"/>
+    <button type="button" data-role="submit" class="action-secondary">
+        <span><?= $block->escapeHtml(__('Send Test Email')) ?></span>
+    </button>
+    <span data-role="result"></span>
+</div>

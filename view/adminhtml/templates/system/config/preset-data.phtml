@@ -1,0 +1,13 @@
+<?php
+/** @var \TVTCommerce\SmtpConfig\Block\Adminhtml\System\Config\PresetData $block */
+?>
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "TVTCommerce_SmtpConfig/js/preset-autofill": {
+                "presets": <?= /* @noEscape */ $block->getPresetsJson() ?>,
+                "fieldIdPrefix": "tvtcommerce_smtp_general_"
+            }
+        }
+    }
+</script>

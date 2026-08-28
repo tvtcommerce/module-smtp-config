@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <!--
+            This layout handle is shared by every Stores > Configuration section, not just
+            tvtcommerce_smtp — that's normal and fine, view/adminhtml/web/js/preset-autofill.js
+            already no-ops everywhere else (see that file's guard clauses).
+        -->
+        <referenceContainer name="content">
+            <block class="TVTCommerce\SmtpConfig\Block\Adminhtml\System\Config\PresetData"
+                   name="tvt_smtp_preset_data"
+                   template="TVTCommerce_SmtpConfig::system/config/preset-data.phtml"
+                   cacheable="false"/>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="tvtcommerce" translate="label" sortOrder="200">
+            <label>TVTCommerce</label>
+        </tab>
+
+        <section id="tvtcommerce_smtp" translate="label" type="text" sortOrder="130"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>SMTP Config</label>
+            <tab>tvtcommerce</tab>
+            <resource>TVTCommerce_SmtpConfig::config</resource>
+
+            <!-- ── General ── -->
+            <group id="general" translate="label" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General Settings</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable SMTP Sending</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Leaving this No means Magento sends mail exactly as it always did (PHP mail()/sendmail) — nothing else in this module does anything when disabled.</comment>
+                </field>
+                <field id="provider" translate="label" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Provider</label>
+                    <source_model>TVTCommerce\SmtpConfig\Model\Config\Source\Provider</source_model>
+                    <comment>Selecting a provider here auto-fills Host, Port, and Encryption below via inline JS — every field stays fully editable afterward, e.g. for a custom or self-hosted relay.</comment>
+                </field>
+                <field id="host" translate="label" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>SMTP Host</label>
+                </field>
+                <field id="port" translate="label" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>SMTP Port</label>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                    <comment>Default: 587 if left blank.</comment>
+                </field>
+                <field id="encryption" translate="label" type="select" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Encryption</label>
+                    <source_model>TVTCommerce\SmtpConfig\Model\Config\Source\Encryption</source_model>
+                </field>
+                <field id="username" translate="label" type="text" sortOrder="60"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Username</label>
+                </field>
+                <field id="password" translate="label" type="obscure" sortOrder="70"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Password</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>Stored using Magento's own config encryption — the same mechanism used for any other password field in the admin. For SendGrid, the Username is literally "apikey" and this field holds the actual API key.</comment>
+                </field>
+                <field id="send_test" translate="label" type="button" sortOrder="80"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Send Test Email</label>
+                    <frontend_model>TVTCommerce\SmtpConfig\Block\Adminhtml\System\Config\SendTestButton</frontend_model>
+                    <comment>Enter a recipient and click Send to verify these settings actually work. Uses the SAVED configuration, not unsaved changes above — click Save Config first if you just edited anything.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <!-- Single item, no submenu — links straight to the config section itself (which now
+             also hosts the "Send Test Email" button, see etc/adminhtml/system.xml's send_test
+             field), rather than a separate dedicated page. -->
+        <add id="TVTCommerce_SmtpConfig::root_menu"
+             title="TVT SMTP"
+             module="TVTCommerce_SmtpConfig"
+             sortOrder="63"
+             action="adminhtml/system_config/edit/section/tvtcommerce_smtp"
+             resource="TVTCommerce_SmtpConfig::config"/>
+    </menu>
+</config>

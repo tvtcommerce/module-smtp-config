@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="tvt_smtp_config_test_email"
+              label="TVT SMTP Config - Test Email"
+              file="test.html"
+              type="html"
+              module="TVTCommerce_SmtpConfig"
+              area="adminhtml"/>
+</config>
