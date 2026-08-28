@@ -16,7 +16,7 @@ namespace TVTCommerce\SmtpConfig\Model;
  * hardcodes these host/port/encryption values a second time; the JS module receives this exact
  * data serialized as JSON via PresetData::getPresetsJson().
  */
-final class ProviderPresets
+class ProviderPresets
 {
     /**
      * @var array<string, array{host: string, port: int, encryption: string}>
