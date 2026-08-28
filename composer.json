@@ -2,7 +2,7 @@
     "name": "tvtcommerce/module-smtp-config",
     "description": "Free SMTP mail transport for Magento 2 — replaces PHP mail()/sendmail with real SMTP sending, with one-click Host/Port/Encryption presets for Gmail, Outlook/Office 365, Yahoo Mail, SendGrid, Mailgun, Zoho Mail, and Amazon SES.",
     "type": "magento2-module",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "license": "MIT",
     "authors": [
         {
@@ -12,19 +12,24 @@
     ],
     "require": {
         "php": ">=8.1",
-        "magento/framework": "*",
-        "magento/module-backend": "*",
-        "magento/module-config": "*",
-        "magento/module-email": "*",
-        "magento/module-store": "*"
+        "magento/framework": ">=103.0.8",
+        "magento/module-backend": ">=102.0.8",
+        "magento/module-config": ">=101.2.8",
+        "magento/module-email": ">=101.1.8",
+        "magento/module-store": ">=101.1.8"
     },
     "autoload": {
-        "files": ["registration.php"],
+        "files": [
+            "registration.php"
+        ],
         "psr-4": {
             "TVTCommerce\\SmtpConfig\\": ""
         }
     },
     "archive": {
-        "exclude": ["/tests", "/.gitignore"]
+        "exclude": [
+            "/tests",
+            "/.gitignore"
+        ]
     }
 }
